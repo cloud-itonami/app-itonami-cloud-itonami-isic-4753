@@ -1,6 +1,3 @@
-export { flagQualityConcern } from './actions/flagQualityConcern.js';
-export { logFlooringSale } from './actions/logFlooringSale.js';
-export { placeVendorOrder } from './actions/placeVendorOrder.js';
-export { resolveQualityConcern } from './actions/resolveQualityConcern.js';
-export { scheduleInstallation } from './actions/scheduleInstallation.js';
-export { updateInventoryLevel } from './actions/updateInventoryLevel.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
