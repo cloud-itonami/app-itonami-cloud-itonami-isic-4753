@@ -1,23 +1,16 @@
-export {
-  flagQualityConcern,
-  logFlooringSale,
-  placeVendorOrder,
-  resolveQualityConcern,
-  scheduleInstallation,
-  updateInventoryLevel,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FlooringInventoryItem,
-  FlooringSaleTransaction,
-  InstallationSchedule,
-  QualityConcernFlag,
-  StoreOperatorProfile,
-  VendorSupplyOrder,
+  RepositoryAnchor,
+  Isic4753ConceptNode,
+  Isic4753CrosswalkEdge,
+  Isic4753Receipt,
+  Isic4753SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

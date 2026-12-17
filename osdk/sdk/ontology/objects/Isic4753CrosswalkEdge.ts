@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FlooringInventoryItem } from './FlooringInventoryItem.js';
-import type { InstallationSchedule } from './InstallationSchedule.js';
-import type { StoreOperatorProfile } from './StoreOperatorProfile.js';
+import type { Isic4753ConceptNode } from './Isic4753ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FlooringSaleTransaction {
+export namespace Isic4753CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReturn'
-    | 'saleTimestamp'
-    | 'storeLocation'
-    | 'totalAmount'
-    | 'transactionCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly installationSchedules: InstallationSchedule.ObjectSet;
-    readonly inventoryItems: FlooringInventoryItem.ObjectSet;
-    readonly storeOperator: $SingleLinkAccessor<StoreOperatorProfile>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4753ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace FlooringSaleTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace FlooringSaleTransaction {
     /**
      *   property status: active
      *
-     *   display name: 'IsReturn'
+     *   display name: 'MappingRelation'
      */
-    readonly isReturn: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SaleTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly saleTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StoreLocation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storeLocation: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransactionCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly transactionCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace FlooringSaleTransaction {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FlooringSaleTransaction, FlooringSaleTransaction.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4753CrosswalkEdge, Isic4753CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FlooringSaleTransaction.Props = keyof FlooringSaleTransaction.Props,
-  > = $Osdk.Instance<FlooringSaleTransaction, OPTIONS, K>;
+    K extends keyof Isic4753CrosswalkEdge.Props = keyof Isic4753CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4753CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FlooringSaleTransaction.Props = keyof FlooringSaleTransaction.Props,
+    K extends keyof Isic4753CrosswalkEdge.Props = keyof Isic4753CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FlooringSaleTransaction extends $ObjectTypeDefinition {
+export interface Isic4753CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FlooringSaleTransaction';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4753CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FlooringSaleTransaction.ObjectSet;
-    props: FlooringSaleTransaction.Props;
-    linksType: FlooringSaleTransaction.Links;
-    strictProps: FlooringSaleTransaction.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FlooringSaleTransaction';
-    description: 'A logged retail sale of carpets, rugs, vinyl/laminate/hardwood flooring, wallpaper, or related coverings in a specialized store.';
-    displayName: 'Flooring Sale Transaction';
+    objectSet: Isic4753CrosswalkEdge.ObjectSet;
+    props: Isic4753CrosswalkEdge.Props;
+    linksType: Isic4753CrosswalkEdge.Links;
+    strictProps: Isic4753CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4753CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4753 concepts to external registries.';
+    displayName: 'ISIC-4753 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,30 @@ export interface FlooringSaleTransaction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      installationSchedules: $ObjectMetadata.Link<InstallationSchedule, true>;
-      inventoryItems: $ObjectMetadata.Link<FlooringInventoryItem, true>;
-      storeOperator: $ObjectMetadata.Link<StoreOperatorProfile, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4753ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface FlooringSaleTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +217,33 @@ export interface FlooringSaleTransaction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReturn'
+       *   display name: 'MappingRelation'
        */
-      isReturn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SaleTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      saleTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StoreLocation'
+       *   display name: 'RepositoryAnchorId'
        */
-      storeLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'TargetConceptCode'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransactionCode'
+       *   display name: 'TargetSchemeCode'
        */
-      transactionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface FlooringSaleTransaction extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FlooringSaleTransaction';
+    rid: 'ri.Isic4753CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FlooringSaleTransaction = {
+export const Isic4753CrosswalkEdge = {
   type: 'object',
-  apiName: 'FlooringSaleTransaction',
+  apiName: 'Isic4753CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FlooringSaleTransaction',
+    rid: 'ri.Isic4753CrosswalkEdge',
   },
-} satisfies FlooringSaleTransaction & { internalDoNotUseMetadata: { rid: string } } as FlooringSaleTransaction;
+} satisfies Isic4753CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4753CrosswalkEdge;
